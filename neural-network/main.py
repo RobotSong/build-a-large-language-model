@@ -1,0 +1,42 @@
+# 简单的神经网络实现
+
+import numpy as np
+
+def sigmoid(x):
+    return 1 / ( 1 + np.exp(-x))
+
+def identity_function(x):
+    return x
+def init_network():
+    network = {}
+    # 使用双精度浮点数以提高计算精度
+    network['W1'] = np.array([[0.1, 0.3, 0.5], [0.2, 0.4, 0.6]])
+    network['b1'] = np.array([0.1, 0.2, 0.3])
+    network['W2'] = np.array([[0.1, 0.4], [0.2, 0.5], [0.3, 0.6]])
+    network['b2'] = np.array([0.1, 0.2])
+    network['W3'] = np.array([[0.1, 0.3], [0.2, 0.4]])
+    network['b3'] = np.array([0.1, 0.2])
+
+    return network
+
+def forward(network, x):
+    W1, W2, W3 = network['W1'], network['W2'], network['W3']
+    b1, b2, b3 = network['b1'], network['b2'], network['b3']
+
+    a1 = np.dot(x, W1) + b1
+    z1 = sigmoid(a1)
+    a2 = np.dot(z1, W2) + b2
+    z2 = sigmoid(a2)
+    a3 = np.dot(z2, W3) + b3
+
+    y = identity_function(a3)
+    return y
+
+if __name__ == '__main__':
+    network = init_network()
+    x = np.array([1.0, 0.5])  # 使用双精度输入
+    y = forward(network, x)
+    print(y) # 实际输出: [0.31682708 0.69627909]
+    
+# 教程中期望的结果: [0.31682708, 0.6927909]
+# 如果要达到教程中的结果，可能需要不同的权重和偏置参数
